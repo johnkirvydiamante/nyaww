@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Attendance System</title>
+
+    <!-- W3CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/w3.css') }}">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+    <b><div class="course-title">PYTHON(19877) 8:00-10:30 MW</div></b>
+        <a href="{{ url_for('index') }}" class="login-btn">BACK</a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <div class="auth-card">
+            
+            <p id="auth-subtitle" class="auth-subtitle">Sign in to continue or create a new account.</p>
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form" method="POST">
+                <input type="hidden" name="form_type" value="login">
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle-btn" data-password-toggle="login-password">👁</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">Login</button>
+            </form>
+
+            <!-- BUTTON TO SWITCH TO REGISTER FORM -->
+            <div id="auth-footer">
+                <p>Don't have an account? <button type="button" id="register-toggle" class="primary-btn">Create Account</button></p>
+            </div>
+
+            <!-- REGISTER FORM (Initially Hidden) -->
+            <form id="register-form" class="auth-form auth-form-hidden" method="POST">
+                <input type="hidden" name="form_type" value="register">
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-password" name="password" placeholder="Create a password" required>
+                        <button type="button" class="password-toggle-btn" data-password-toggle="reg-password">👁</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm-password">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-confirm-password" name="confirm_password" placeholder="Re-enter password" required>
+                        <button type="button" class="password-toggle-btn" data-password-toggle="reg-confirm-password">👁</button>
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn">Create Account</button>
+
+                <!-- Cancel Button (styled below) -->
+                <button type="button" id="cancel-btn" class="cancel-btn">Cancel</button>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer"><b>©DIAMANTE.BUENDIA</b></footer>
+
+    <!-- Load shared JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // JavaScript to toggle between login and register forms
+        document.getElementById('register-toggle').addEventListener('click', function () {
+            document.getElementById('login-form').classList.add('auth-form-hidden');
+            document.getElementById('register-form').classList.remove('auth-form-hidden');
+            document.getElementById('auth-subtitle').classList.add('auth-form-hidden'); // Hide subtitle when registering
+            document.getElementById('auth-footer').classList.add('auth-form-hidden'); // Hide "Create Account" button after toggle
+        });
+
+        // JavaScript to cancel registration and go back to the login page
+        document.getElementById('cancel-btn').addEventListener('click', function () {
+            document.getElementById('register-form').classList.add('auth-form-hidden'); // Hide the registration form
+            document.getElementById('login-form').classList.remove('auth-form-hidden'); // Show the login form again
+            document.getElementById('auth-subtitle').classList.remove('auth-form-hidden'); // Show the subtitle again
+            document.getElementById('auth-footer').classList.remove('auth-form-hidden'); // Show the "Create Account" button again
+        });
+    </script>
+
+</body>
+</html>
